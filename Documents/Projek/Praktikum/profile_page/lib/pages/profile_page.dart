@@ -306,36 +306,32 @@ class ProfilePage extends StatelessWidget {
       ),
 
       // ================= BOTTOM NAV =================
-      bottomNavigationBar:
-      BottomNavigationBar(
-        currentIndex: 1,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: 1,
 
-        type:
-        BottomNavigationBarType.fixed,
-
-        items: const [
-          BottomNavigationBarItem(
+        destinations: const [
+          NavigationDestination(
             icon: Icon(Icons.home),
             label: 'Home',
           ),
 
-          BottomNavigationBarItem(
+          NavigationDestination(
             icon: Icon(Icons.person),
             label: 'Profil',
           ),
 
-          BottomNavigationBarItem(
+          NavigationDestination(
             icon: Icon(Icons.message),
             label: 'Pesan',
           ),
 
-          BottomNavigationBarItem(
+          NavigationDestination(
             icon: Icon(Icons.settings),
             label: 'Setting',
           ),
         ],
 
-        onTap: (i) {},
+        onDestinationSelected: (index) {},
       ),
     );
   }
