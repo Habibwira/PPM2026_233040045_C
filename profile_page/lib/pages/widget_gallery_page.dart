@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'category_page.dart';
-
-class GalleryHome extends StatelessWidget {
-  const GalleryHome({super.key});
+class WidgetGalleryPage extends StatelessWidget {
+  const WidgetGalleryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -19,41 +17,23 @@ class GalleryHome extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Widget Gallery'),
       ),
-
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
-
         itemCount: categories.length,
-
-        separatorBuilder: (_, __) =>
-        const SizedBox(height: 8),
-
+        separatorBuilder: (_, __) => const SizedBox(height: 8),
         itemBuilder: (context, i) {
-          final (name, icon, color) =
-          categories[i];
-
+          final (name, icon, color) = categories[i];
           return Card(
             child: ListTile(
               leading: CircleAvatar(
                 backgroundColor: color,
-                child: Icon(
-                  icon,
-                  color: Colors.white,
-                ),
+                child: Icon(icon, color: Colors.white),
               ),
-
               title: Text(name),
-
-              trailing:
-              const Icon(Icons.chevron_right),
-
+              trailing: const Icon(Icons.chevron_right),
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) =>
-                        CategoryPage(name: name),
-                  ),
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Kategori $name dipilih')),
                 );
               },
             ),
